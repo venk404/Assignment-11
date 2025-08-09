@@ -1,0 +1,19 @@
+{
+    "apiVersion": 1,
+    "contactPoints": [
+        {
+            "orgId": 1,
+            "name": "Slack",
+            "receivers": [
+                {
+                    "uid": "ebece539-b860-4334-a552-d609b23c7840",
+                    "type": "slack",
+                    "settings": {
+                        "url": "<slack_webhook_url>"
+                    },
+                    "disableResolveMessage": false
+                }
+            ]
+        }
+    ]
+}

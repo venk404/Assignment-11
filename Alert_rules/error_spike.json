@@ -1,0 +1,99 @@
+{
+    "apiVersion": 1,
+    "groups": [
+        {
+            "orgId": 1,
+            "name": "Error Spike Alerts",
+            "folder": "Application Alerts",
+            "interval": "1m",
+            "rules": [
+                {
+                    "uid": "ce2f60b4-6b12-430a-a58e-5137b965b83a",
+                    "title": "Error Spike Alerts",
+                    "condition": "C",
+                    "data": [
+                        {
+                            "refId": "A",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "PBFA97CFB590B2093",
+                            "model": {
+                                "disableTextWrap": false,
+                                "editorMode": "code",
+                                "expr": "floor(sum(increase(api_errors_total[10m])) by (endpoint))",
+                                "fullMetaSearch": false,
+                                "includeNullMetadata": true,
+                                "instant": true,
+                                "intervalMs": 1000,
+                                "legendFormat": "__auto",
+                                "maxDataPoints": 43200,
+                                "range": false,
+                                "refId": "A",
+                                "useBackend": false
+                            }
+                        },
+                        {
+                            "refId": "C",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "__expr__",
+                            "model": {
+                                "conditions": [
+                                    {
+                                        "evaluator": {
+                                            "params": [
+                                                500
+                                            ],
+                                            "type": "gt"
+                                        },
+                                        "operator": {
+                                            "type": "and"
+                                        },
+                                        "query": {
+                                            "params": [
+                                                "C"
+                                            ]
+                                        },
+                                        "reducer": {
+                                            "params": [],
+                                            "type": "last"
+                                        },
+                                        "type": "query"
+                                    }
+                                ],
+                                "datasource": {
+                                    "type": "__expr__",
+                                    "uid": "__expr__"
+                                },
+                                "expression": "A",
+                                "intervalMs": 1000,
+                                "maxDataPoints": 43200,
+                                "refId": "C",
+                                "type": "threshold"
+                            }
+                        }
+                    ],
+                    "noDataState": "OK",
+                    "execErrState": "Error",
+                    "for": "1m",
+                    "annotations": {
+                        "description": "Error rate spike detected for endpoint {{ $labels.endpoint }} with {{ $values.A.Value }} errors in the last 10 minutes, exceeding threshold of 100.",
+                        "runbook_url": "",
+                        "message": "🚨 *Error Rate Spike Alert*: Endpoint {{ $labels.endpoint }} had {{ $values.A.Value }} errors in 10 minutes, exceeding threshold of 100.",
+                        "summary": "Error Rate Spike on {{ $labels.endpoint }} detected"
+                    },
+                    "labels": {
+                        "channel": "slack",
+                        "severity": "critical"
+
+                    },
+                    "isPaused": false
+                }
+            ]
+        }
+    ]
+}

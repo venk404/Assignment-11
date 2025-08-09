@@ -1,0 +1,93 @@
+{
+    "apiVersion": 1,
+    "groups": [
+        {
+            "orgId": 1,
+            "name": "Disk Utilization",
+            "folder": "System Alerts",
+            "interval": "10m",
+            "rules": [
+                {
+                    "uid": "c507822b-5e1c-46c6-b6eb-9130e6231538",
+                    "title": "Disk Usage above 85%",
+                    "condition": "C",
+                    "data": [
+                        {
+                            "refId": "A",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "PBFA97CFB590B2093",
+                            "model": {
+                                "editorMode": "code",
+                                "expr": "(1 - (node_filesystem_avail_bytes{job=\"node-exporter\", fstype!~\"tmpfs|ramfs|overlay|shm|fuse.*\"}/node_filesystem_size_bytes{job=\"node-exporter\", fstype!~\"tmpfs|ramfs|overlay|shm|fuse.*\"})) * 100",
+                                "instant": true,
+                                "intervalMs": 1000,
+                                "legendFormat": "__auto",
+                                "maxDataPoints": 43200,
+                                "range": false,
+                                "refId": "A"
+                            }
+                        },
+                        {
+                            "refId": "C",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "__expr__",
+                            "model": {
+                                "conditions": [
+                                    {
+                                        "evaluator": {
+                                            "params": [
+                                                85
+                                            ],
+                                            "type": "gt"
+                                        },
+                                        "operator": {
+                                            "type": "and"
+                                        },
+                                        "query": {
+                                            "params": [
+                                                "C"
+                                            ]
+                                        },
+                                        "reducer": {
+                                            "params": [],
+                                            "type": "last"
+                                        },
+                                        "type": "query"
+                                    }
+                                ],
+                                "datasource": {
+                                    "type": "__expr__",
+                                    "uid": "__expr__"
+                                },
+                                "expression": "A",
+                                "intervalMs": 1000,
+                                "maxDataPoints": 43200,
+                                "refId": "C",
+                                "type": "threshold"
+                            }
+                        }
+                    ],
+                    "noDataState": "OK",
+                    "execErrState": "Error",
+                    "for": "10m",
+                    "annotations": {
+                        "description": "Disk usage is {{ index $values \"A\" }}% on {{ index $labels \"instance\" }} for mountpoint {{ index $labels \"mountpoint\" }}. Threshold: 80%",
+                        "summary": "High disk usage on {{ index $labels \"instance\" }}",
+                        "message": "🚨 *High Disk Usage Alert*\nNode: {{ index $labels \"instance\" }}\nMountpoint: {{ index $labels \"mountpoint\" }}\nDisk Usage: {{ index $values \"A\" }}%\nThreshold: 80%"
+                    },
+                    "labels": {
+                        "channel": "slack",
+                        "severity": "critical"
+                    },
+                    "isPaused": false
+                }
+            ]
+        }
+    ]
+}

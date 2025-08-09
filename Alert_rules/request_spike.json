@@ -1,0 +1,93 @@
+{
+    "apiVersion": 1,
+    "groups": [
+        {
+            "orgId": 1,
+            "name": "High Request Volume",
+            "folder": "Application Alerts",
+            "interval": "5m",
+            "rules": [
+                {
+                    "uid": "dccd0dd5-8b03-4580-8260-68903ebd860d",
+                    "title": "High Request Volume Alert",
+                    "condition": "C",
+                    "data": [
+                        {
+                            "refId": "A",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "PBFA97CFB590B2093",
+                            "model": {
+                                "editorMode": "code",
+                                "expr": "floor(sum(increase(api_requests_total[5m])) by (endpoint))",
+                                "instant": true,
+                                "intervalMs": 1000,
+                                "legendFormat": "__auto",
+                                "maxDataPoints": 43200,
+                                "range": false,
+                                "refId": "A"
+                            }
+                        },
+                        {
+                            "refId": "C",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "__expr__",
+                            "model": {
+                                "conditions": [
+                                    {
+                                        "evaluator": {
+                                            "params": [
+                                                1000
+                                            ],
+                                            "type": "gt"
+                                        },
+                                        "operator": {
+                                            "type": "and"
+                                        },
+                                        "query": {
+                                            "params": [
+                                                "C"
+                                            ]
+                                        },
+                                        "reducer": {
+                                            "params": [],
+                                            "type": "last"
+                                        },
+                                        "type": "query"
+                                    }
+                                ],
+                                "datasource": {
+                                    "type": "__expr__",
+                                    "uid": "__expr__"
+                                },
+                                "expression": "A",
+                                "intervalMs": 1000,
+                                "maxDataPoints": 43200,
+                                "refId": "C",
+                                "type": "threshold"
+                            }
+                        }
+                    ],
+                    "noDataState": "NoData",
+                    "execErrState": "Error",
+                    "for": "5m",
+                    "annotations": {
+                                "description": "API request volume exceeded 20  at {{ $labels.endpoint }} endpoint in the last 5 minutes. Check for spike or abnormal load.",
+                                "message": "🚨 *High Request Volume Alert*: {{ $values.A.Value }} requests in 5 minutes exceeded threshold of 20.",
+                                "summary": "High Request Volume Detected"
+                              },
+                    "labels": {
+                        "channel": "slack",
+                        "severity": "warning"
+                    },
+                    "isPaused": false
+                }
+            ]
+        }
+    ]
+}

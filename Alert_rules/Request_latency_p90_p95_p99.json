@@ -1,0 +1,250 @@
+{
+    "apiVersion": 1,
+    "groups": [
+        {
+            "orgId": 1,
+            "name": "Request latency",
+            "folder": "Request latency",
+            "interval": "5m",
+            "rules": [
+                {
+                    "uid": "a129963f-8ca6-4488-8fe7-e926cf35f9c4",
+                    "title": "P90_Latency",
+                    "condition": "C",
+                    "data": [
+                        {
+                            "refId": "A",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "PBFA97CFB590B2093",
+                            "model": {
+                                "editorMode": "code",
+                                "expr": "histogram_quantile(0.90, rate(api_request_latency_seconds_bucket[5m])) \r\nand \r\nrate(api_request_latency_seconds_count[5m]) > 0",
+                                "instant": true,
+                                "intervalMs": 1000,
+                                "legendFormat": "__auto",
+                                "maxDataPoints": 43200,
+                                "range": false,
+                                "refId": "A"
+                            }
+                        },
+                        {
+                            "refId": "C",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "__expr__",
+                            "model": {
+                                "conditions": [
+                                    {
+                                        "evaluator": {
+                                            "params": [
+                                                0.3
+                                            ],
+                                            "type": "gt"
+                                        },
+                                        "operator": {
+                                            "type": "and"
+                                        },
+                                        "query": {
+                                            "params": [
+                                                "C"
+                                            ]
+                                        },
+                                        "reducer": {
+                                            "params": [],
+                                            "type": "last"
+                                        },
+                                        "type": "query"
+                                    }
+                                ],
+                                "datasource": {
+                                    "type": "__expr__",
+                                    "uid": "__expr__"
+                                },
+                                "expression": "A",
+                                "intervalMs": 1000,
+                                "maxDataPoints": 43200,
+                                "refId": "C",
+                                "type": "threshold"
+                            }
+                        }
+                    ],
+                    "noDataState": "OK",
+                    "execErrState": "Error",
+                    "for": "5m",
+                    "annotations": {
+                        "description": "P90 latency is {{ index $values \"A\" }} for endpoint {{ index $labels \"endpoint \" }} ({{ index $labels \"method\"}}), which is above the 0.3ms threshold.",
+                        "summary": "High P90 latency detected: exceeds the 0.3ms threshold."
+                    },
+                    "labels": {
+                        "channel": "slack",
+                        "severity": "warning"
+                    },
+                    "isPaused": false
+                },
+                {
+                    "uid": "f467af89-7fab-44bf-ac57-eeb45c22afc7",
+                    "title": "P95_Latency",
+                    "condition": "C",
+                    "data": [
+                        {
+                            "refId": "A",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "PBFA97CFB590B2093",
+                            "model": {
+                                "editorMode": "code",
+                                "expr": "histogram_quantile(0.95, rate(api_request_latency_seconds_bucket[5m])) and rate(api_request_latency_seconds_count[5m]) > 0",
+                                "instant": true,
+                                "intervalMs": 1000,
+                                "legendFormat": "__auto",
+                                "maxDataPoints": 43200,
+                                "range": false,
+                                "refId": "A"
+                            }
+                        },
+                        {
+                            "refId": "C",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "__expr__",
+                            "model": {
+                                "conditions": [
+                                    {
+                                        "evaluator": {
+                                            "params": [
+                                                2
+                                            ],
+                                            "type": "gt"
+                                        },
+                                        "operator": {
+                                            "type": "and"
+                                        },
+                                        "query": {
+                                            "params": [
+                                                "C"
+                                            ]
+                                        },
+                                        "reducer": {
+                                            "params": [],
+                                            "type": "last"
+                                        },
+                                        "type": "query"
+                                    }
+                                ],
+                                "datasource": {
+                                    "type": "__expr__",
+                                    "uid": "__expr__"
+                                },
+                                "expression": "A",
+                                "intervalMs": 1000,
+                                "maxDataPoints": 43200,
+                                "refId": "C",
+                                "type": "threshold"
+                            }
+                        }
+                    ],
+                    "noDataState": "OK",
+                    "execErrState": "Error",
+                    "for": "5m",
+                    "annotations": {
+                        "description": "P95 latency is {{ index $values \"A\" }}s for endpoint {{ index $labels \"endpoint \" }} ({{ index $labels \"method\"}}), which is above the 2s threshold",
+                        "summary": "High P95 latency detected: exceeds the 2s threshold."
+                    },
+                    "labels": {
+                        "channel": "slack",
+                        "severity": "critical"
+                    },
+                    "isPaused": false
+                },
+                {
+                    "uid": "ed845a8e-0a40-4b8c-bff4-beb3cd90ef4a",
+                    "title": "P99_Latency",
+                    "condition": "C",
+                    "data": [
+                        {
+                            "refId": "A",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "PBFA97CFB590B2093",
+                            "model": {
+                                "editorMode": "code",
+                                "expr": "histogram_quantile(0.99, rate(api_request_latency_seconds_bucket[5m])) and rate(api_request_latency_seconds_count[5m]) > 0",
+                                "instant": true,
+                                "intervalMs": 1000,
+                                "legendFormat": "__auto",
+                                "maxDataPoints": 43200,
+                                "range": false,
+                                "refId": "A"
+                            }
+                        },
+                        {
+                            "refId": "C",
+                            "relativeTimeRange": {
+                                "from": 600,
+                                "to": 0
+                            },
+                            "datasourceUid": "__expr__",
+                            "model": {
+                                "conditions": [
+                                    {
+                                        "evaluator": {
+                                            "params": [
+                                                5
+                                            ],
+                                            "type": "gt"
+                                        },
+                                        "operator": {
+                                            "type": "and"
+                                        },
+                                        "query": {
+                                            "params": [
+                                                "C"
+                                            ]
+                                        },
+                                        "reducer": {
+                                            "params": [],
+                                            "type": "last"
+                                        },
+                                        "type": "query"
+                                    }
+                                ],
+                                "datasource": {
+                                    "type": "__expr__",
+                                    "uid": "__expr__"
+                                },
+                                "expression": "A",
+                                "intervalMs": 1000,
+                                "maxDataPoints": 43200,
+                                "refId": "C",
+                                "type": "threshold"
+                            }
+                        }
+                    ],
+                    "noDataState": "OK",
+                    "execErrState": "Error",
+                    "for": "5m",
+                    "annotations": {
+                        "description": "P99 latency is {{ index $values \"A\" }}s for endpoint {{ index $labels \"endpoint\" }} ({{ index $labels \"method\"}}), which is above the 5s threshold",
+                        "summary": "High P99 latency detected: exceeds the 5s threshold."
+                    },
+                    "labels": {
+                        "channel": "slack",
+                        "severity": "critical"
+                    },
+                    "isPaused": false
+                }
+            ]
+        }
+    ]
+}
