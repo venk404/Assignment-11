@@ -17,7 +17,7 @@ We need to configure Grafana dashboards for simplified system observability and 
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/venk404/SRE--RestAPI.git
+git clone https://github.com/venk404/Assignment-11.git
 cd "Assignment 11"
 ```
 
